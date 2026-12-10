@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#1d4e89">
+<title>Contas da Família</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/icon-180.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <h1>Contas da Família</h1>
+  <div class="top-actions">
+    <button id="btn-refresh" class="icon-btn" title="Atualizar" aria-label="Atualizar">↻</button>
+    <button id="btn-settings" class="icon-btn" title="Configurações" aria-label="Configurações">⚙</button>
+  </div>
+</header>
+<nav class="tabs" id="tabs"></nav>
+<nav class="months" id="months"></nav>
+<div id="banner" class="banner" hidden></div>
+<main id="view"></main>
+<script src="config.js"></script>
+<script src="core.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

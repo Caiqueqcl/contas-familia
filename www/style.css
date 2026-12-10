@@ -1,0 +1,45 @@
+:root{--bg:#f0f5fa;--card:#fff;--text:#0f2233;--text2:#5a6d80;--border:#d8e2ec;--good:#006300;--warn:#734500;--bad:#8e2626;--s1:#1d4e89;--s2:#2a78d6;--s3:#1b9aaa;--s4:#62b6e6;--goodbg:#e3f1e3;--warnbg:#faefd8;--badbg:#f6e1e1}
+@media(prefers-color-scheme:dark){:root{--bg:#0b1219;--card:#15202b;--text:#f0efec;--text2:#898781;--border:#272726;--good:#0ca30c;--warn:#db9300;--bad:#ec7e7e;--s1:#608fcc;--s2:#2f7fe8;--s3:#49b2c2;--s4:#81cffe;--goodbg:#10260f;--warnbg:#2b2210;--badbg:#2e1717}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:15px/1.4 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;padding-bottom:env(safe-area-inset-bottom)}
+.top{display:flex;justify-content:space-between;align-items:center;padding:calc(10px + env(safe-area-inset-top)) 16px 6px}
+h1{font:300 22px Georgia,"Iowan Old Style",serif;margin:0}
+.icon-btn{background:none;border:1px solid var(--border);color:var(--text);border-radius:10px;width:38px;height:38px;font-size:18px;margin-left:6px}
+.tabs,.months{display:flex;gap:6px;padding:6px 16px;overflow-x:auto;scrollbar-width:none}
+.tabs button,.months button{flex:none;border:1px solid var(--border);background:var(--card);color:var(--text);padding:7px 14px;border-radius:999px;font-size:14px}
+.tabs button.on,.months button.on{background:var(--s1);color:#fff;border-color:var(--s1)}
+.banner{margin:8px 16px;padding:10px 12px;border-radius:10px;background:var(--warnbg);color:var(--warn);font-size:14px}
+.banner.err{background:var(--badbg);color:var(--bad)} .banner.ok{background:var(--goodbg);color:var(--good)}
+main{padding:8px 16px 40px;max-width:760px;margin:0 auto}
+section{margin-top:18px} h2{font-size:13px;letter-spacing:.06em;text-transform:uppercase;color:var(--text2);margin:0 0 8px;font-weight:600}
+.card{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:14px}
+.card+.card{margin-top:10px}
+.big{font:300 40px/1.1 Georgia,"Iowan Old Style",serif;font-variant-numeric:tabular-nums}
+.mid{font:300 24px/1.1 Georgia,"Iowan Old Style",serif;font-variant-numeric:tabular-nums}
+.good{color:var(--good)} .bad{color:var(--bad)} .warn{color:var(--warn)} .muted{color:var(--text2)} .small{font-size:13px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px}
+.kv{display:flex;justify-content:space-between;gap:10px;padding:6px 0;border-bottom:1px solid var(--border);font-variant-numeric:tabular-nums}
+.kv:last-child{border-bottom:0} .kv span:first-child{color:var(--text2)}
+.bar{height:8px;background:var(--border);border-radius:99px;overflow:hidden;position:relative;margin:6px 0 2px}
+.bar>i{display:block;height:100%;background:var(--s2);border-radius:99px}
+.bar>i.warn{background:var(--warn)} .bar>i.bad{background:var(--bad)} .bar>i.s1{background:var(--s1)}
+.bar.split{display:flex}.bar.split>i{border-radius:0}
+.row{display:flex;justify-content:space-between;gap:10px;align-items:baseline}
+.row b{font-weight:600;font-variant-numeric:tabular-nums}
+.item{padding:8px 0;border-bottom:1px solid var(--border)} .item:last-child{border-bottom:0}
+.tag{display:inline-block;font-size:12px;padding:2px 8px;border-radius:99px;background:var(--border);color:var(--text2);margin-left:6px}
+.tag.good{background:var(--goodbg);color:var(--good)} .tag.bad{background:var(--badbg);color:var(--bad)} .tag.warn{background:var(--warnbg);color:var(--warn)}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;font-size:14px}
+th{text-align:left;color:var(--text2);font-weight:500;font-size:12px;padding:4px 0} td{padding:7px 0;border-top:1px solid var(--border)} td.r,th.r{text-align:right}
+tr.link{cursor:pointer}
+svg text{fill:var(--text2);font-size:11px} svg .a{fill:var(--s2)} svg .b{fill:var(--s1)}
+.legend{display:flex;gap:14px;font-size:12px;color:var(--text2);margin-top:4px}.legend i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:4px}
+form label{display:block;font-size:13px;color:var(--text2);margin-top:12px}
+input,select,button.primary{width:100%;font:inherit;padding:11px 12px;margin-top:4px;border-radius:10px;border:1px solid var(--border);background:var(--card);color:var(--text)}
+button.primary{background:var(--s1);color:#fff;border-color:var(--s1);font-weight:600;margin-top:18px}
+button.primary:disabled{opacity:.5}
+.seg{display:flex;gap:6px}.seg button{flex:1;padding:10px;border-radius:10px;border:1px solid var(--border);background:var(--card);color:var(--text)}.seg button.on{background:var(--s1);color:#fff}
+.center{text-align:center;padding:40px 10px}
+[hidden]{display:none!important}
+td.r,th.r{white-space:nowrap}
+td.r,th.r{padding-left:8px} .card table{font-size:13px}

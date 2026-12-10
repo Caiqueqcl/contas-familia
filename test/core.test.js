@@ -1,0 +1,35 @@
+const assert = require('assert');
+const C = require('../www/core.js');
+const { rows, year, listas } = require('./fixture.js');
+const m = C.parseMonth(rows);
+assert.equal(m.ref, 'janeiro/2027');
+assert.equal(m.summary.sobra, -814.44);
+assert.equal(m.summary.receitaTotal, 31395.24);
+assert.equal(m.metas.minPct, 0.15); assert.equal(m.metas.idealValor, 6279.04);
+assert.equal(m.receitas.length, 5); assert.equal(m.receitas[4].valor, -728.56);
+assert.equal(m.terceiros.length, 4); assert.equal(m.totalTerceiros, 2054.04);
+assert.equal(m.tetos.length, 5); assert.ok(Math.abs(m.tetos[1].pct - 1.27186) < 1e-6); assert.equal(m.tetos[4].pct, null);
+assert.equal(m.contas.length, 4); assert.equal(m.contas[1].efetivo, 0); assert.equal(m.contas[2].parcela, '4/60');
+assert.equal(m.poupanca, 1000); assert.equal(m.sobraSemPoupanca, 185.56);
+assert.equal(m.cartoes.length, 3); assert.equal(m.cartoes[0].name, 'Carrefour Dani');
+assert.ok(Math.abs(m.cartoes[0].terceiros - 1231.66) < 1e-6);
+assert.equal(m.cartoes[1].real, 160); assert.equal(m.cartoes[1].diff, -9.8); assert.equal(m.cartoes[0].real, null);
+const eqi = m.cartoes[2]; assert.equal(eqi.items.length, 5); assert.equal(eqi.items[4].desc, '(sem descrição)');
+assert.equal(m.top10[0].desc, 'Fazenda Kalu'); assert.ok(!m.top10.some(i => i.terceiro));
+// slots
+const rows2 = rows.map(r => r.slice()); rows2[29] = ['Poupança','Outros','',1000,'','Pendente']; rows2[30] = ['','','','','','Pendente']; rows2[31] = ['','','','','','=ARRAY()'];
+let s2 = C.findSlot(rows2, 'conta'); assert.equal(s2.row, 30);
+rows2[30] = ['','','','','','=F1']; s2 = C.findSlot(rows2, 'conta'); assert.equal(s2.row, 32);
+let s = C.findSlot(rows, 'receita'); assert.deepEqual([s.row, s.col], [14, 0]);
+s = C.findSlot(rows, 'conta'); assert.deepEqual([s.row, s.col, s.width], [30, 0, 6]);
+s = C.findSlot(rows, 'cartao', 'EQI'); assert.deepEqual([s.row, s.col], [50, 10]);
+s = C.findSlot(rows, 'cartao', 'Carrefour Dani'); assert.deepEqual([s.row, s.col], [48, 0]);
+s = C.findSlot(rows, 'cartao', 'Carrefour Caíque'); assert.deepEqual([s.row, s.col], [47, 5]);
+assert.ok(C.findSlot(rows, 'cartao', 'Xyz').error);
+assert.equal(C.a1('JANEIRO', 50, 10, 5), "'JANEIRO'!K51:O51");
+const y = C.parseYear(year); assert.equal(y.meses.length, 2); assert.equal(y.total.sobra, 7127.84);
+const l = C.parseLists(listas); assert.deepEqual(l.categorias, ['Moradia','Mercado','Outros']); assert.equal(l.metaMin, 0.15); assert.deepEqual(l.terceiros, ['Marta','Ivone','Breno']);
+// unformatted (números puros) dão o mesmo resultado
+const raw = rows.map(r => r.map(v => typeof v === 'string' && /^-?R\$/.test(v) ? C.num(v) : v));
+assert.equal(C.parseMonth(raw).summary.sobra, -814.44);
+console.log('ok');
